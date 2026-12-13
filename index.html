@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>高中生易讀版｜個體認同與生活環境心理統計分析報告</title>
+<style>
+:root {
+  --navy: #1B365D; --navy-dark: #0F2342; --teal: #0F766E; --teal-bg: #F0FDFA;
+  --red: #DC2626; --red-bg: #FEF2F2; --amber: #B45309; --amber-bg: #FFFBEB;
+  --blue-bg: #EFF6FF; --slate: #334155; --muted: #64748B; --border: #E2E8F0; --bg: #F8FAFC;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+  background: var(--bg); color: var(--slate); line-height: 1.8; font-size: 15.5px;
+}
+.layout { display: grid; grid-template-columns: 265px 1fr; min-height: 100vh; }
+.sidebar {
+  position: sticky; top: 0; height: 100vh; overflow-y: auto;
+  background: var(--navy-dark); color: #E2E8F0; padding: 24px 18px;
+}
+.sidebar h1 { font-size: 16px; color: #FFF; line-height: 1.45; margin: 6px 0 8px; }
+.sidebar .eyebrow { font-size: 11px; color: #5EEAD4; font-weight: 800; letter-spacing: 1px; }
+.sidebar .meta { font-size: 12px; color: #94A3B8; padding-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,0.12); margin-bottom: 14px; }
+.toc { list-style: none; }
+.toc a {
+  display: block; padding: 6.5px 10px; color: #CBD5E1; text-decoration: none; font-size: 13px;
+  border-radius: 7px; border-left: 3px solid transparent; margin-bottom: 2px; transition: all 0.15s;
+}
+.toc a:hover, .toc a.active { background: rgba(94,234,212,0.14); color: #5EEAD4; border-left-color: #5EEAD4; font-weight: 700; }
+.btn-print {
+  width: 100%; margin-top: 16px; background: var(--teal); color: white; border: none;
+  padding: 9px; border-radius: 8px; font-weight: 700; cursor: pointer; font-family: inherit;
+}
+.main { max-width: 1100px; margin: 0 auto; padding: 30px 36px 80px; width: 100%; }
+.hero {
+  background: linear-gradient(135deg, var(--navy-dark), var(--navy) 55%, #115E59);
+  color: white; border-radius: 16px; padding: 32px 36px; margin-bottom: 24px;
+  box-shadow: 0 10px 28px rgba(15,35,66,0.18);
+}
+.hero-badge { display: inline-block; background: rgba(94,234,212,0.2); color: #5EEAD4; border: 1px solid rgba(94,234,212,0.4); padding: 3px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; margin-bottom: 10px; }
+.hero h1 { font-size: 26px; margin-bottom: 8px; line-height: 1.35; }
+.hero p { color: #CBD5E1; font-size: 15px; }
+.hero-links { margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.16); font-size: 13px; display: flex; flex-wrap: wrap; gap: 14px; }
+.hero-links a { color: #99F6E4; text-decoration: none; }
+.hero-links a:hover { text-decoration: underline; }
+
+section.sec {
+  background: white; border: 1px solid var(--border); border-radius: 14px;
+  padding: 28px 32px; margin-bottom: 24px; box-shadow: 0 2px 10px rgba(15,23,42,0.04);
+}
+.sec-tag { font-size: 11.5px; font-weight: 800; color: var(--teal); letter-spacing: 0.8px; text-transform: uppercase; }
+h2 { font-size: 21px; color: var(--navy); border-bottom: 2px solid var(--border); padding-bottom: 8px; margin: 4px 0 16px; }
+h3 { font-size: 17px; color: var(--navy); margin: 22px 0 10px; padding-left: 10px; border-left: 4px solid var(--teal); }
+p { margin-bottom: 11px; }
+ul, ol { margin: 6px 0 12px 22px; }
+li { margin-bottom: 6px; }
+
+/* Q&A Cards */
+.qa-box {
+  background: var(--blue-bg); border: 1px solid #BFDBFE; border-left: 5px solid var(--navy);
+  border-radius: 10px; padding: 16px 20px; margin-bottom: 14px;
+}
+.qa-q { font-size: 15.5px; font-weight: 800; color: var(--navy); margin-bottom: 6px; }
+.qa-a { font-size: 14.5px; color: var(--slate); }
+
+.callout { border-left: 4px solid var(--teal); background: var(--teal-bg); padding: 14px 18px; border-radius: 0 10px 10px 0; margin: 14px 0; }
+.callout.warn { border-left-color: var(--red); background: var(--red-bg); }
+.callout.amber { border-left-color: var(--amber); background: var(--amber-bg); }
+.callout-title { font-weight: 800; color: var(--navy); margin-bottom: 4px; }
+.callout.warn .callout-title { color: #991B1B; }
+
+.formula-pill {
+  display: inline-block; background: #F1F5F9; border: 1px solid #CBD5E1; color: var(--navy);
+  padding: 2px 9px; border-radius: 6px; font-family: Consolas, "Microsoft JhengHei", monospace; font-size: 13.5px; font-weight: 700;
+}
+
+/* Clip-friendly Figure & Table Cards */
+.fig-card, .tbl-card {
+  border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin: 18px 0; background: #FFFFFF;
+}
+.fig-bar {
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+  padding-bottom: 10px; margin-bottom: 10px; border-bottom: 1px dashed var(--border);
+}
+.fig-title { font-weight: 800; color: var(--navy); font-size: 14.5px; }
+.fig-btns { display: flex; gap: 6px; }
+.mini-btn {
+  background: #F1F5F9; color: var(--navy); border: 1px solid #CBD5E1; padding: 4px 11px;
+  border-radius: 7px; font-size: 12.2px; font-weight: 700; cursor: pointer; text-decoration: none;
+  font-family: inherit; transition: all 0.15s;
+}
+.mini-btn:hover { background: var(--navy); color: white; border-color: var(--navy); }
+.copy-btn.copied { background: var(--teal); color: white; border-color: var(--teal); }
+.fig-img-wrap { text-align: center; }
+.fig-img-wrap img { max-width: 100%; height: auto; border-radius: 6px; cursor: zoom-in; }
+.source-box {
+  background: #F8FAFC; border: 1px solid var(--border); border-radius: 8px;
+  padding: 10px 14px; font-size: 13px; color: var(--slate); margin-top: 10px; line-height: 1.65;
+}
+
+.table-scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13.2px; }
+thead th { background: var(--navy); color: white; padding: 9px 10px; text-align: left; font-weight: 700; white-space: nowrap; }
+tbody td { padding: 8px 10px; border-bottom: 1px solid #E2E8F0; vertical-align: middle; }
+tbody tr:nth-child(even) { background: #F8FAFC; }
+.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sub-rank { font-size: 11.2px; color: var(--muted); }
+tr.hl-red { background: #FEF2F2 !important; }
+tr.hl-teal { background: #F0FDFA !important; }
+tr.hl-amber { background: #FFFBEB !important; }
+
+.badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 800; white-space: nowrap; }
+.b-teal { background: #CCFBF1; color: #115E59; }
+.b-red { background: #FEE2E2; color: #991B1B; }
+.b-amber { background: #FEF3C7; color: #92400E; }
+.b-ns { background: #F1F5F9; color: #64748B; }
+
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin: 14px 0; }
+.norm-card { border: 2px solid var(--border); border-radius: 12px; padding: 18px; background: #FFF; }
+.norm-card h4 { font-size: 16px; color: var(--navy); margin-bottom: 8px; }
+
+#zoomModal {
+  display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.88);
+  z-index: 9999; align-items: center; justify-content: center; padding: 20px; cursor: zoom-out;
+}
+#zoomModal.open { display: flex; }
+#zoomModal img { max-width: 96vw; max-height: 92vh; background: white; padding: 8px; border-radius: 10px; }
+
+@media (max-width: 920px) { .layout { grid-template-columns: 1fr; } .sidebar { position: relative; height: auto; } .main { padding: 18px 14px; } }
+@media print {
+  .sidebar, .fig-btns, .copy-btn { display: none !important; }
+  .layout { display: block; }
+  .main { max-width: 100%; padding: 0; }
+  section.sec, .fig-card, .tbl-card { box-shadow: none; break-inside: avoid-page; }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="eyebrow">High School Edition</div>
+    <h1>高中生易讀版<br>雙問卷統計分析報告</h1>
+    <div class="meta">問卷一 N = 116｜問卷二 N = 104<br>附公式・問卷來源・一鍵複製剪貼</div>
+    <ul class="toc" id="tocNav">
+      <li><a href="#sec-dict" class="active">一、名詞白話字典與公式</a></li>
+      <li><a href="#sec-qa">二、常見統計疑問 Q&amp;A</a></li>
+      <li><a href="#sec-body">三、肉體 vs 心理與平行宇宙</a></li>
+      <li><a href="#sec-loss">四、移除 vs 替換與四種組合</a></li>
+      <li><a href="#sec-class">五、重要性排序與三分類</a></li>
+      <li><a href="#sec-cons">六、22 題群體共識與分歧</a></li>
+      <li><a href="#sec-grp">七、四大群體深度比較</a></li>
+      <li><a href="#sec-tenure">八、環境居住年資比較</a></li>
+      <li><a href="#sec-env2">九、支持型 vs 負荷型環境</a></li>
+      <li><a href="#sec-norm">十、跨卷整合與三種正常觀</a></li>
+    </ul>
+    <button class="btn-print" onclick="window.print()">🖨 列印 / 另存 PDF</button>
+  </aside>
+
+  <main class="main">
+    <div class="hero">
+      <div class="hero-badge">高中自主學習・專題研究專用版（方便剪貼圖表與表格）</div>
+      <h1>我們如何定義「自己」？生活環境又如何塑造心理？</h1>
+      <p>專為高中生閱讀與簡報製作設計：全篇用白話說明每個統計名詞、完整標註所有百分比（%）與計算公式、標明每張圖表出自問卷哪幾題，所有表格均可「一鍵複製貼到 Word／Excel」，所有圖表皆可「一鍵下載高畫質原圖」。</p>
+      <div class="hero-links">
+        <span><strong>問卷一（N=116）：</strong><a href="https://hunglinchen2003.github.io/redefining-life-survey/" target="_blank">假如人生可以重新定義</a></span>
+        <span><strong>問卷二（N=104）：</strong><a href="https://hunglinchen2003.github.io/environment-mind-survey/" target="_blank">生活環境與心理特質調查</a></span>
+      <span><strong>互動模擬器儀表板：</strong><a href="https://hunglinchen2003.github.io/life-mind-survey-report/" target="_blank">開啟進階互動儀表板</a></span>
+      </div>
+    </div>
+
+    <!-- SECTION 1: DICTIONARY & FORMULAS (Items 1, 2, 3) -->
+    <section class="sec" id="sec-dict">
+      <div class="sec-tag">Chapter 01 · 名詞百科與公式總覽</div>
+      <h2>一、先看懂名詞與公式：每一個分數是怎麼從問卷算出來的？</h2>
+      <p>在看任何圖表之前，先掌握這份報告用到的 <strong>5 個核心計算公式</strong>，以及問卷二每個心理與環境名詞對應的<strong>確切題號</strong>（完全透明，不會霧煞煞！）：</p>
+      <ul>
+        <li><strong>認同率與否定率（問卷一）：</strong><span class="formula-pill">認同率 (%) = 選「是」人數 ÷ 116 × 100%</span>；<span class="formula-pill">否定率 (%) = 選「否」人數 ÷ 116 × 100%</span>（兩者相加必為 100%）。</li>
+        <li><strong>替換與移除差異值（問卷一）：</strong><span class="formula-pill">差異值 (pp) = 替換否定率 (%) − 移除否定率 (%)</span>（正值越大，代表大家「更能接受單純消失，但極度排斥被外來替換」）。</li>
+        <li><strong>群體共識指數（問卷一）：</strong><span class="formula-pill">共識指數 (%) = |認同率 − 50%| × 2</span>（0% 代表 50% vs 50% 完全分裂成兩派；100% 代表所有人意見一致）。</li>
+        <li><strong>反向題轉碼公式（問卷二 1–5 分量表）：</strong>部分題目是負向描述（例如「轉頭就忘事」），分數越高代表越糟，計算正向能力時需反轉：<span class="formula-pill">反向分數 = 6 − 原始分數</span>（原本填 5 分會轉成 1 分，填 1 分會轉成 5 分）。</li>
+        <li><strong>相關係數 r（問卷二）：</strong>介於 <strong>-1.00 到 +1.00</strong> 之間。正數代表「A 越高、B 也越高」；負數代表「A 越高、B 反而越低」；絕對值 0.1–0.3 為弱相關、0.3–0.5 為中度相關、0.5 以上為高度相關。星號（<code>* p&lt;.05</code>, <code>** p&lt;.01</code>, <code>*** p&lt;.001</code>）代表「這不是隨機巧合，而是統計上可信的真實關聯」。</li>
+      </ul>
+
+      
+    <div class="tbl-card">
+      <div class="fig-bar">
+        <span class="fig-title">表 1　問卷二所有名詞定義、對應題號與計算公式百科（徹底解開看不懂的名詞！）</span>
+        <button class="mini-btn copy-btn" onclick="copyTable('tbl_dict', this)">📋 一鍵複製表格（可直貼 Word / Excel）</button>
+      </div>
+      <div class="table-scroll">
+      <table id="tbl_dict">
+        <thead><tr>
+          <th>報告名詞</th><th>白話意思（高中生一眼懂）</th><th>出自問卷二哪幾題？</th><th>計算公式</th>
+        </tr></thead>
+        <tbody>
+          <tr class="hl-teal"><td><strong>價值自主</strong></td><td>不受單純成績／賺錢標準綁架，能堅持自己認為對的選擇</td><td><strong>P3-10</strong>「只要認為對就會堅持」＋<strong>P3-9</strong>「贏過別人比助人重要」(反向)</td><td><code>(P3-10 + (6 − P3-9)) ÷ 2</code></td></tr>
+          <tr class="hl-red"><td><strong>心理負荷</strong></td><td>最近三個月在記憶、專注、焦慮、空洞、疏離上的整體壓力程度</td><td>Part 3 全部 <strong>8 道負向／壓力題</strong>（P3-2, 4, 6, 8, 9, 12, 14, 16）</td><td><code>8 題原始分數總和 ÷ 8</code>（越高壓力越重）</td></tr>
+          <tr class="hl-teal"><td><strong>自我覺察</strong></td><td>能即時察覺自己情緒原因，不會每天像自動駕駛般麻木過日子</td><td><strong>P3-7</strong>「能立刻發現情緒原因」＋<strong>P3-8</strong>「照習慣過日缺乏覺察」(反向)</td><td><code>(P3-7 + (6 − P3-8)) ÷ 2</code></td></tr>
+          <tr><td><strong>正向心理特質</strong></td><td>最近三個月在 8 大心理向度上的正向表現總和</td><td>Part 3 全部 <strong>8 道正向題</strong>（P3-1, 3, 5, 7, 10, 11, 13, 15）</td><td><code>8 題原始分數總和 ÷ 8</code>（越高越好）</td></tr>
+          <tr><td><strong>整體心理健康</strong></td><td>同時綜合「正向能力高」與「心理負荷低」的總體心理狀態</td><td>Part 3 <strong>全部 16 題</strong>（8 正向題 ＋ 8 負荷題反向轉碼）</td><td><code>16 題統一正向化後之平均</code></td></tr>
+          <tr><td><strong>記憶力</strong></td><td>能清楚記得剛學過或發生的細節、不易轉頭就忘</td><td><strong>P3-1</strong>「能清楚記住細節」＋<strong>P3-2</strong>「轉頭就忘依賴提醒」(反向)</td><td><code>(P3-1 + (6 − P3-2)) ÷ 2</code></td></tr>
+          <tr><td><strong>認知專注</strong></td><td>能靜下心分析難題，看長文不會立刻沒耐心</td><td><strong>P3-3</strong>「能靜心分析難題」＋<strong>P3-4</strong>「看長文沒耐心」(反向)</td><td><code>(P3-3 + (6 − P3-4)) ÷ 2</code></td></tr>
+          <tr><td><strong>性格適應</strong></td><td>面對新環境或計畫改變時能快速適應、不易過度焦慮</td><td><strong>P3-5</strong>「覺得新鮮快速適應」＋<strong>P3-6</strong>「緊張擔心不喜變化」(反向)</td><td><code>(P3-5 + (6 − P3-6)) ÷ 2</code></td></tr>
+          <tr><td><strong>情感共鳴</strong></td><td>容易同理感受他人情緒，不會常覺得內心空洞少感動</td><td><strong>P3-11</strong>「容易感受對方心情」＋<strong>P3-12</strong>「內心空洞少感動」(反向)</td><td><code>(P3-11 + (6 − P3-12)) ÷ 2</code></td></tr>
+          <tr><td><strong>人際信任</strong></td><td>有知心親友可以說心裡話，不會總是保持距離隱藏想法</td><td><strong>P3-13</strong>「兩位以上知心親友」＋<strong>P3-14</strong>「保持距離隱藏想法」(反向)</td><td><code>(P3-13 + (6 − P3-14)) ÷ 2</code></td></tr>
+          <tr><td><strong>社會歸屬</strong></td><td>在班上或群體中覺得被接納、有位置，不會像格格不入的外人</td><td><strong>P3-15</strong>「群體中有位置被接納」＋<strong>P3-16</strong>「格格不入像外人」(反向)</td><td><code>(P3-15 + (6 − P3-16)) ÷ 2</code></td></tr>
+          <tr><td><strong>自然節律品質</strong></td><td>常去戶外自然環境、白天陽光空氣好、作息規律</td><td><strong>P2-1</strong> 戶外自然、<strong>P2-2</strong> 陽光空氣安靜、<strong>P2-3</strong> 日夜規律</td><td><code>(P2-1 + P2-2 + P2-3) ÷ 3</code></td></tr>
+          <tr><td><strong>居住空間品質</strong></td><td>有獨立不受打擾空間、書桌整齊、睡覺與工作區分開</td><td><strong>P2-4</strong> 獨立空間、<strong>P2-5</strong> 房間整齊、<strong>P2-6</strong> 睡覺工作分離</td><td><code>(P2-4 + P2-5 + P2-6) ÷ 3</code></td></tr>
+          <tr class="hl-amber"><td><strong>數位碎片負荷</strong></td><td>休閒螢幕看很久、偏愛短影音、常被手機通知打斷</td><td><strong>P2-7</strong> 螢幕時數、<strong>P2-8</strong> 短影音傾向、<strong>P2-9</strong> 通知干擾</td><td><code>(P2-7 + P2-8 + P2-9) ÷ 3</code>（越高負荷越重）</td></tr>
+          <tr><td><strong>多元自主氛圍</strong></td><td>環境不單看成績賺錢、允許嘗試犯錯、接觸對象多元</td><td><strong>P2-10</strong> 單一評價(反向)、<strong>P2-11</strong> 容錯自主、<strong>P2-12</strong> 對象多元</td><td><code>((6 − P2-10) + P2-11 + P2-12) ÷ 3</code></td></tr>
+          <tr><td><strong>親密情感支持</strong></td><td>家人相處氣氛溫暖、困難時有人傾聽幫忙、想法受尊重</td><td><strong>P2-13</strong> 家人氣氛、<strong>P2-14</strong> 傾聽協助、<strong>P2-15</strong> 親近尊重</td><td><code>(P2-13 + P2-14 + P2-15) ÷ 3</code></td></tr>
+        </tbody>
+      </table></div>
+      <div class="source-box" style="margin-top:8px;"><strong>📌 資料來源與公式：</strong>依據《生活環境與心理特質調查》官方題目頁（environment-mind-survey）原始計分設計整理，樣本數 N = 104。</div>
+    </div>
+    </section>
+
+    <!-- SECTION 2: CRITICAL Q&A (Items 4, 5, 6, 7, 8) -->
+    <section class="sec" id="sec-qa">
+      <div class="sec-tag">Chapter 02 · 高中生必看觀念排雷</div>
+      <h2>二、把最容易搞混的 5 個統計與概念問題一次講清楚！</h2>
+
+      <div class="qa-box">
+        <div class="qa-q">Q1（回應問題 4）：「標準化迴歸係數森林圖」是什麼？是拿去和官方資料比對嗎？和「各題項平均數圖」差在哪？</div>
+        <div class="qa-a">
+          <p><strong>完全不是跟官方資料比對！</strong>「森林圖（Forest Plot）」只是這種圖的視覺暱稱——因為圖上每個變項都有「一個圓點＋左右一條橫線（95% 信賴區間）」，很多條橫線排在一起看起來像一排橫倒的樹，統計學界才叫它森林圖。</p>
+          <ul>
+            <li><strong>各題項平均數圖（描述現況）：</strong>只是單獨看每一題「全體 104 人平均打幾分」（例如大家去戶外的平均分數只有 1.94 分），它<strong>看不出因果或誰影響誰</strong>。</li>
+            <li><strong>標準化迴歸係數森林圖（找出真正獨立的影響者）：</strong>是透過「多元線性迴歸」公式，把 5 種生活環境＋年齡、睡眠、自由時間<strong>全部同時放進同一個預測方程式</strong>裡。它的好處是「把其他條件都控制相同後，看某一個環境是否還能獨立影響心理健康」。<br>
+            👉 <strong>怎麼看？</strong>只要圖上的橫線<strong>完全在 0 虛線右邊</strong>（沒碰到 0），就代表它有「獨立且顯著的正向幫助」（例如多元自主 β=+.30、親密支持 β=+.21、自然節律 β=+.20）；如果橫線<strong>跨過 0 虛線</strong>（例如居住空間），代表扣除其他環境後，它自己沒有額外獨立效果。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="qa-box">
+        <div class="qa-q">Q2（回應問題 5）：「價值自主」和「主觀意識」是一樣的東西嗎？（非常重要！）</div>
+        <div class="qa-a">
+          <p><strong>完全不一樣！千萬不要把這兩個跨卷連錯線！</strong></p>
+          <ul>
+            <li><strong>價值自主（問卷二 P3-9 反、P3-10）↔ 對應問卷一「Q7 核心價值觀」：</strong>指的是「<strong>你相信什麼、你的人生排序是什麼</strong>」（例如認為助人開心比成績金錢重要、敢堅持自己認為對的選擇）。問卷二證實「多元自主氛圍」顯著影響的是<strong>價值自主（r = +.347**）</strong>；而在問卷一中，就算一個人的核心價值觀被替換，仍有高達 <strong>84.5%</strong> 認為他還是同一個人（僅 15.5% 否定）。</li>
+            <li><strong>主觀意識（問卷一 Q6）↔ 對應問卷二「自我覺察（P3-7、P3-8 反）」：</strong>指的是「<strong>此刻正在透過這雙眼睛體驗世界的第一人稱『我』</strong>」。問卷一顯示一旦這個主體被換成別人（Q6-B），認同率會暴跌 <strong>-36.2 個百分點</strong>；但問卷二發現，外在環境對自我覺察幾乎沒有顯著影響（R² = 7.1%, p = .199）。</li>
+            <li>👉 <strong>一句話總結：</strong>多元自主環境影響的是「<strong>你的價值觀念（Q7）</strong>」，而震撼身分認同的是「<strong>體驗世界的主觀意識主體（Q6）</strong>」，兩者分屬不同維度！</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="qa-box">
+        <div class="qa-q">Q3（回應問題 6）：問卷一的「人生記憶（Q3）」可以直接對應到問卷二的「認知專注（P3-3, P3-4）」嗎？</div>
+        <div class="qa-a">
+          <p><strong>不能直接劃上等號，兩者是相鄰但獨立的兩個維度！</strong></p>
+          <ul>
+            <li><strong>人生記憶（Q3）↔ 對應問卷二「記憶力（P3-1 記憶清晰、P3-2 轉頭忘事）」：</strong>問卷二資料顯示，影響「記憶力」最強的是<strong>自然節律品質（r = +.301**，特別是戶外自然 r=+.367 與規律作息 r=+.332）</strong>，而數位碎片負荷對記憶力的直接相關僅 r = -.172（未達顯著）。</li>
+            <li><strong>認知專注（P3-3 靜心分析、P3-4 長文沒耐心）↔ 對應問卷一「Q4 認知能力與思考模式」：</strong>數位碎片負荷（尤其是短影音 P2-8）強烈打擊的是<strong>認知專注（r = -.343**, β = -.327**）</strong>，單題「短影音偏好 × 長文沒耐心」相關高達 r = +.347！</li>
+            <li>👉 <strong>報告裡可以怎麼巧妙連結？</strong>可以寫「雖然短影音與數位碎片主要打擊的是『認知專注（Q4）』而非直接抹除『人生記憶（Q3）』，但在現實學習中，長期無法靜心閱讀會間接削弱新資訊進入長期記憶的品質；不過在哲學認同上，思考模式改變（Q4-B）仍有 83.6% 被視為同一人，唯有記憶本身遭替換（Q3-B）才會動搖身分。」這樣寫既嚴謹又有深度！</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="qa-box">
+        <div class="qa-q">Q4（回應問題 7）：為什麼「人生記憶」寫過半否定後面要接「但」具中高度內生穩定性？它和「主觀意識（落差最大、終極底線）」差在哪？</div>
+        <div class="qa-a">
+          <p><strong>為什麼要用轉折詞「但」？</strong>因為一般人直覺會以為：「既然記憶對『我是誰』這麼關鍵，那它在現實中會不會很脆弱、隨便被環境影響？」但問卷二數據卻出現<strong>反轉</strong>：五大環境加起來只能解釋記憶力 <strong>14.1%</strong> 的變異（其餘 85.9% 來自個人內在條件與其他因素）——也就是說，<strong>記憶在「哲學假設被替換」時最致命（50.9% 否定），「但」在現實生活裡其實相當穩定，不會因為生活環境普通就輕易崩壞！</strong></p>
+          <p><strong>人生記憶 vs 主觀意識的差別（用電影比喻秒懂）：</strong></p>
+          <ul>
+            <li><strong>人生記憶（Q3）＝「電影的劇本與錄影帶」→ 勝在『絕對否定門檻最高』：</strong>一旦記憶被換成別人的劇本，高達 <strong>50.9%（過半數！）</strong>直接宣告原個體消失；就算只是單純失憶（消失），也有 19.8% 否定。</li>
+            <li><strong>主觀意識（Q6）＝「坐在戲院裡看電影的那位觀眾本人」→ 勝在『消失 vs 替換的落差最大（-36.2 pp）』：</strong>大家幾乎都能接受觀眾「暫時睡著再醒來」（中斷重啟 <strong>91.4% 認同</strong>，全卷最高！），但只要「戲院裡換了另一個觀眾坐著」，認同率瞬間暴跌 36.2 個百分點到 55.2%，而且現實中五大環境對它的解釋力是全卷最低且不顯著（<strong>R² = 7.1%</strong>）——它像最深層、最不受外界干擾的「存在底線」。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="qa-box">
+        <div class="qa-q">Q5（回應問題 8）：先前的「圖表六（相關係數熱圖）」是什麼？怎麼看？</div>
+        <div class="qa-a">
+          <p>「相關係數熱圖（Correlation Heatmap）」就是把<strong>左邊 5 種生活環境</strong>和<strong>上面 8 種心理特質</strong>交叉配對，把每對之間的關聯強度用「顏色深淺＋數字」一次畫成一張棋盤表，讓高中生不用翻幾十張折線圖就能一眼找到重點！<strong>三步驟秒看懂：</strong></p>
+          <ol>
+            <li><strong>先看顏色（方向）：</strong>暖紅／深綠代表「正相關（環境越好、心理越好）」；冷藍／負號代表「負相關（負荷越重、心理越差）」。</li>
+            <li><strong>再看數字大小（強度）：</strong>數字越靠近 0（顏色越淺白）代表幾乎沒關係；超過 <code>±0.30</code>（顏色深）代表中度以上明顯關聯（例如親密支持 × 情感共鳴 = <code>+0.49</code>）。</li>
+            <li><strong>最後看星號（可信度）：</strong>有 <code>*</code>、<code>**</code>、<code>***</code> 代表通過嚴格統計檢定（BH-FDR 校正），確定不是隨機抽樣巧合；沒星號則代表統計上不顯著。</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: BODY VS MIND & PARALLEL UNIVERSE (Items 9 & 16) -->
+    <section class="sec" id="sec-body">
+      <div class="sec-tag">Chapter 03 · 問卷一基礎思想實驗（N = 116）</div>
+      <h2>三、肉體 vs 心理（Q2）與平行宇宙的公平觀（Q1）</h2>
+
+      <h3>3.1 肉體與心理：誰更能代表「原本的我」？（Q2-A vs Q2-B）</h3>
+      <p>問卷一第 2 題透過探險家小林的千萬存款協議，直接比較兩種截然不同的身分判斷依據：<strong>Q2-A（只保留原始 DNA 與外貌肉體，心理全部消失）</strong>與 <strong>Q2-B（原始肉體消失，但完整記憶與心理移轉至全新機械人）</strong>。</p>
+      <ul>
+        <li><strong>心理延續顯著勝過生物肉體：</strong>在 Q2-B（機械人保留心理）中，有 <strong>67.2%（78/116 人）</strong>認為機械人仍是原本的小林（否定率 32.8%）；但在 Q2-A（只留空殼肉體）中，只有 <strong>52.6%（61/116 人）</strong>認同（否定率 47.4%，幾乎五五波）。經配對 McNemar 檢定，兩者差距達統計顯著（<strong>χ² = 4.66, p = .031</strong>）。</li>
+        <li><strong>四種身心哲學立場比例：</strong>① <strong>雙重充分型（兩者皆認同）36.2%（42人）</strong>、② <strong>心理優先型（只認同心理移轉）31.0%（36人）</strong>、③ <strong>肉體優先型（只認同原始肉體）16.4%（19人）</strong>、④ <strong>雙重必要型（缺一不可、兩者皆否）16.4%（19人）</strong>。</li>
+        <li><strong>延伸驗證（Q11 綜合實驗）：</strong>當問卷最後再次測試「只保留記憶（Q11-A）」vs「只保留身體（Q11-B）」，認同率分別為 <strong>75.9%（88人）vs 58.6%（68人）</strong>（McNemar p = .0011），再次證實心理記憶遠勝純肉體。</li>
+      </ul>
+
+      <h3>3.2 平行宇宙中的自我認同與公平觀（Q1-A vs Q1-B）</h3>
+      <p>當另一個平行宇宙存在著「基因與你完全相同，但出生在貧困世界」的平行自己時，人們的選擇揭露了<strong>「道德公平感」與「自我同一性」的巨大分岔</strong>：</p>
+      <ul>
+        <li><strong>Q1-A（1,000 萬年金要不要平分？）：</strong>有 <strong>62.9%（73/116 人）</strong>選擇平分 500 萬給貧困平行自己，<strong>37.1%（43/116 人）</strong>選擇獨享 1,000 萬（二項檢定 p = .0068）。</li>
+        <li><strong>追問揭開真相——平分是因為善良與公平，不是因為「他就是我」：</strong>在 73 位選擇平分的受試者中，僅 <strong>26.0%（19 人，占全體 16.4%）</strong>勾選「他本質上就是另一個我」；高達 <strong>74.0%（54 人）</strong>選擇平分其實是出於<strong>同理心與人道關懷（41.1%, 30人）</strong>、<strong>生在現代只是運氣的分配公平觀（16.4%, 12人）</strong>、<strong>基因相同如雙胞胎血親（8.2%, 6人）</strong>或<strong>互惠／為靈魂互換留退路（8.2%, 6人）</strong>！</li>
+        <li><strong>Q1-B（願意放棄現有回憶去合併，領取平行自己的十億頭獎嗎？）：</strong>高達 <strong>82.8%（96/116 人）</strong>選擇保留現狀、放棄十億，認定「他已是相同臉孔的陌生人」；僅 <strong>17.2%（20/116 人）</strong>願合併（McNemar p &lt; 10⁻⁹）。且在 Q1-A 選平分者中，以「本質就是另一個我」為理由者有 <strong>36.8%（7/19）</strong>願意合併，而以同理心／公平為理由者僅 <strong>7.4%（4/54）</strong>願意合併（Fisher p = .0050，勝算比 7.29 倍），邏輯高度一致！</li>
+      </ul>
+
+      
+    <div class="fig-card">
+      <div class="fig-bar">
+        <span class="fig-title">圖 1　問卷一：平行宇宙公平動機（Q1）與肉體 vs 心理二元立場（Q2）</span>
+        <div class="fig-btns">
+          <button class="mini-btn" onclick="openZoom(this.closest('.fig-card').querySelector('img').src)">🔍 放大</button>
+          <button class="mini-btn" onclick="downloadCardImg(this, '圖01_問卷一_身心二元與平行宇宙分析.png')">⬇ 下載原圖 PNG</button>
+        </div>
+      </div>
+      <div class="fig-img-wrap"><img src="assets/fig01.png" alt="圖 1　問卷一：平行宇宙公平動機（Q1）與肉體 vs 心理二元立場（Q2）" onclick="openZoom(this.src)"></div>
+      <div class="source-box"><strong>📌 資料來源與計算方式：</strong>出自問卷一（N = 116）之 Q1-A 選項、Q1-A 追問理由、Q1-B 選項，以及 Q2-A 與 Q2-B 交叉計數。公式：各類比例 = 該類人數 ÷ 116 × 100%；合併意願比例 = 該理由組內選擇 Q1-B「合併」人數 ÷ 該理由組總人數 × 100%。</div>
+    </div>
+    </section>
+
+    <!-- SECTION 4: LOSS VS REPLACEMENT & 4 COMBOS (Items 11 & 12) -->
+    <section class="sec" id="sec-loss">
+      <div class="sec-tag">Chapter 04 · 問卷一核心比較（Q3–Q10）</div>
+      <h2>四、移除（消失）否定率 vs 替換否定率，以及四種配對回答組合</h2>
+      <p>問卷一 Q3 到 Q10 針對八大心理與社會維度，都設計了兩道配對題：<strong>狀況 A（移除／消失：該特徵完全不見）</strong>與<strong>狀況 B（替換：該特徵被他人或完全不同的版本取代）</strong>。透過這兩張圖表，我們可以精準看見大眾最害怕的其實不是「失去」，而是「被外來取代」：</p>
+
+      
+    <div class="fig-card">
+      <div class="fig-bar">
+        <span class="fig-title">圖 2　八大心理維度「移除否定率」vs「替換否定率」並列長條圖</span>
+        <div class="fig-btns">
+          <button class="mini-btn" onclick="openZoom(this.closest('.fig-card').querySelector('img').src)">🔍 放大</button>
+          <button class="mini-btn" onclick="downloadCardImg(this, '圖02_問卷一_移除與替換否定率並列長條圖.png')">⬇ 下載原圖 PNG</button>
+        </div>
+      </div>
+      <div class="fig-img-wrap"><img src="assets/fig02.png" alt="圖 2　八大心理維度「移除否定率」vs「替換否定率」並列長條圖" onclick="openZoom(this.src)"></div>
+      <div class="source-box"><strong>📌 資料來源與計算方式：</strong>出自問卷一 Q3-A～Q10-B（共 16 題，N = 116）。公式：移除否定率 = 狀況 A 選「否」人數 ÷ 116 × 100%；替換否定率 = 狀況 B 選「否」人數 ÷ 116 × 100%。差異檢定採配對 McNemar 檢定並經 Holm-Bonferroni 校正（僅 Q3 記憶與 Q6 意識達 p &lt; .0001）。</div>
+    </div>
+
+      
+    <div class="fig-card">
+      <div class="fig-bar">
+        <span class="fig-title">圖 3　八大心理維度「四種配對回答組合」100% 堆疊長條圖</span>
+        <div class="fig-btns">
+          <button class="mini-btn" onclick="openZoom(this.closest('.fig-card').querySelector('img').src)">🔍 放大</button>
+          <button class="mini-btn" onclick="downloadCardImg(this, '圖03_問卷一_四種回答組合堆疊長條圖.png')">⬇ 下載原圖 PNG</button>
+        </div>
+      </div>
+      <div class="fig-img-wrap"><img src="assets/fig03.png" alt="圖 3　八大心理維度「四種配對回答組合」100% 堆疊長條圖" onclick="openZoom(this.src)"></div>
+      <div class="source-box"><strong>📌 資料來源與計算方式：</strong>出自問卷一 Q3～Q10 同一位受試者在 A 與 B 兩題之配對組合（N = 116）。四種組合為：① 兩者皆認同（A是B是）、② 只排斥替換不排斥消失（A是B否）、③ 只排斥消失不排斥替換（A否B是）、④ 兩者皆否定（A否B否），各組合人數 ÷ 116 × 100%。</div>
+    </div>
+
+      <div class="callout warn">
+        <div class="callout-title">🔥 圖 3 最驚人的發現：高達 37.9%（44 人）對記憶與意識「只排斥替換、不排斥消失」！</div>
+        在 <strong>Q3 人生記憶</strong> 與 <strong>Q6 主觀意識</strong> 中，恰好各有 <strong>44 位受試者（37.9%）</strong>在「單純消失／中斷」時仍承認是原本的人，但只要「被替換成他人」，就立刻翻盤否定！相較之下，其餘六大維度（認知、性格、價值觀、情感、人際、社會身份）屬於「只排斥替換」的比例僅介於 <strong>3.4% 至 10.3%</strong> 之間。
+      </div>
+    </section>
+
+    <!-- SECTION 5: RANKINGS & 3 CATEGORIES (Items 13 & 15) -->
+    <section class="sec" id="sec-class">
+      <div class="sec-tag">Chapter 05 · 維度重要性排序與三分類</div>
+      <h2>五、心理維度重要性三重排序與「三分類分佈圖」</h2>
+      <p>如果只看單一指標容易誤判，因此我們同時排列三個指標：① <strong>移除否定率排名</strong>、② <strong>替換否定率排名</strong>、③ <strong>兩者差異值（替換否定率 − 移除否定率）排名</strong>，並依特性將八大維度清楚劃分為三大類型：</p>
+      <ul>
+        <li><strong>第一類：高度敏感型（消失與替換落差大，Δ &gt; 30 pp）</strong> — <strong>人生記憶（替換否定 50.9%、差異 +31.1 pp）</strong>與<strong>主觀意識（替換否定 44.8%、差異 +36.2 pp）</strong>。這兩項是「自我的核心紅線」。</li>
+        <li><strong>第二類：低度敏感・中度門檻型（兩情境落差小，但否定率約 22%–25%）</strong> — <strong>社會身份（移除否定 22.4% 排全卷第 1、替換否定 25.0%、差異僅 +2.6 pp）</strong>。因為題目以「銀行領存款」作為情境，制度紀錄消失或被替換會讓約四分之一受試者認為法律上無法再認定身分。</li>
+        <li><strong>第三類：高替換接受型（落差小，且被替換後仍有 83.6%–87.9% 認同延續）</strong> — <strong>認知能力（83.6% 認同）、核心價值觀（84.5%）、情感依戀（85.3%）、性格特徵（87.1%）、人際關係（87.9%）</strong>。大眾普遍把這些視為「人生本來就可能改變的特質」，改變了依然是自己。</li>
+      </ul>
+
+      
+    <div class="fig-card">
+      <div class="fig-bar">
+        <span class="fig-title">圖 4　八大心理維度三分類與「替換否定率 × 差異值」分佈圖</span>
+        <div class="fig-btns">
+          <button class="mini-btn" onclick="openZoom(this.closest('.fig-card').querySelector('img').src)">🔍 放大</button>
+          <button class="mini-btn" onclick="downloadCardImg(this, '圖04_問卷一_八大維度三分類與差異分佈圖.png')">⬇ 下載原圖 PNG</button>
+        </div>
+      </div>
+      <div class="fig-img-wrap"><img src="assets/fig04.png" alt="圖 4　八大心理維度三分類與「替換否定率 × 差異值」分佈圖" onclick="openZoom(this.src)"></div>
+      <div class="source-box"><strong>📌 資料來源與計算方式：</strong>出自問卷一 Q3～Q10（N = 116）。橫軸 X = 替換否定率（狀況 B 選「否」%）；縱軸 Y = 替換否定率 − 移除否定率（百分點 pp）。點越靠右上，代表該維度對「外來替換」越敏感且身分破壞力越強。</div>
+    </div>
+
+      
+    <div class="tbl-card">
+      <div class="fig-bar">
+        <span class="fig-title">表 2　八大心理維度否定率、三重排名、四種回答組合與三分類總表（全部標註 % 與人數）</span>
+        <button class="mini-btn copy-btn" onclick="copyTable('tbl_dims', this)">📋 一鍵複製表格（可直貼 Word / Excel）</button>
+      </div>
+      <div class="table-scroll"><table id="tbl_dims">
+  <thead><tr>
+    <th>心理維度</th><th class="num">移除否定率<br>(狀況A=否)</th><th class="num">替換否定率<br>(狀況B=否)</th>
+    <th class="num">差異值<br>(替換-移除)</th><th class="num">① 皆認同<br>(A是B是)</th>
+    <th class="num">② 只拒替換<br>(A是B否)</th><th class="num">③ 只拒消失<br>(A否B是)</th>
+    <th class="num">④ 皆否定<br>(A否B否)</th><th>McNemar<br>(Holm校正)</th><th>三分類歸屬</th>
+  </tr></thead><tbody><tr class="hl-red">
+      <td><strong>Q3 人生記憶</strong></td>
+      <td class="num">19.8% (23人)<br><span class="sub-rank">排第 2</span></td>
+      <td class="num"><strong>50.9% (59人)</strong><br><span class="sub-rank">排第 1</span></td>
+      <td class="num"><strong>+31.1 pp</strong><br><span class="sub-rank">排第 2</span></td>
+      <td class="num">42.2% (49)</td>
+      <td class="num"><strong>37.9% (44)</strong></td>
+      <td class="num">6.9% (8)</td>
+      <td class="num">12.9% (15)</td>
+      <td><span class="badge b-red">< 0.0001 (***)</span></td>
+      <td>高度敏感型</td>
+    </tr><tr class="hl-red">
+      <td><strong>Q6 主觀意識</strong></td>
+      <td class="num">8.6% (10人)<br><span class="sub-rank">排第 8</span></td>
+      <td class="num"><strong>44.8% (52人)</strong><br><span class="sub-rank">排第 2</span></td>
+      <td class="num"><strong>+36.2 pp</strong><br><span class="sub-rank">排第 1</span></td>
+      <td class="num">53.4% (62)</td>
+      <td class="num"><strong>37.9% (44)</strong></td>
+      <td class="num">1.7% (2)</td>
+      <td class="num">6.9% (8)</td>
+      <td><span class="badge b-red">< 0.0001 (***)</span></td>
+      <td>高度敏感型</td>
+    </tr><tr class="">
+      <td><strong>Q10 社會身份</strong></td>
+      <td class="num">22.4% (26人)<br><span class="sub-rank">排第 1</span></td>
+      <td class="num"><strong>25.0% (29人)</strong><br><span class="sub-rank">排第 3</span></td>
+      <td class="num"><strong>+2.6 pp</strong><br><span class="sub-rank">排第 4</span></td>
+      <td class="num">72.4% (84)</td>
+      <td class="num"><strong>5.2% (6)</strong></td>
+      <td class="num">2.6% (3)</td>
+      <td class="num">19.8% (23)</td>
+      <td><span class="badge b-ns">1.000 (ns)</span></td>
+      <td>低度敏感型</td>
+    </tr><tr class="">
+      <td><strong>Q4 認知能力</strong></td>
+      <td class="num">16.4% (19人)<br><span class="sub-rank">排第 4</span></td>
+      <td class="num"><strong>16.4% (19人)</strong><br><span class="sub-rank">排第 4</span></td>
+      <td class="num"><strong>+0.0 pp</strong><br><span class="sub-rank">排第 7</span></td>
+      <td class="num">73.3% (85)</td>
+      <td class="num"><strong>10.3% (12)</strong></td>
+      <td class="num">10.3% (12)</td>
+      <td class="num">6.0% (7)</td>
+      <td><span class="badge b-ns">1.000 (ns)</span></td>
+      <td>高替換接受型</td>
+    </tr><tr class="">
+      <td><strong>Q7 核心價值觀</strong></td>
+      <td class="num">18.1% (21人)<br><span class="sub-rank">排第 3</span></td>
+      <td class="num"><strong>15.5% (18人)</strong><br><span class="sub-rank">排第 5</span></td>
+      <td class="num"><strong>-2.6 pp</strong><br><span class="sub-rank">排第 8</span></td>
+      <td class="num">75.9% (88)</td>
+      <td class="num"><strong>6.0% (7)</strong></td>
+      <td class="num">8.6% (10)</td>
+      <td class="num">9.5% (11)</td>
+      <td><span class="badge b-ns">1.000 (ns)</span></td>
+      <td>高替換接受型</td>
+    </tr><tr class="">
+      <td><strong>Q8 情感與依戀</strong></td>
+      <td class="num">10.3% (12人)<br><span class="sub-rank">排第 6</span></td>
+      <td class="num"><strong>14.7% (17人)</strong><br><span class="sub-rank">排第 6</span></td>
+      <td class="num"><strong>+4.4 pp</strong><br><span class="sub-rank">排第 3</span></td>
+      <td class="num">82.8% (96)</td>
+      <td class="num"><strong>6.9% (8)</strong></td>
+      <td class="num">2.6% (3)</td>
+      <td class="num">7.8% (9)</td>
+      <td><span class="badge b-ns">1.000 (ns)</span></td>
+      <td>高替換接受型</td>
+    </tr><tr class="">
+      <td><strong>Q5 性格特徵</strong></td>
+      <td class="num">12.1% (14人)<br><span class="sub-rank">排第 5</span></td>
+      <td class="num"><strong>12.9% (15人)</strong><br><span class="sub-rank">排第 7</span></td>
+      <td class="num"><strong>+0.8 pp</strong><br><span class="sub-rank">排第 6</span></td>
+      <td class="num">84.5% (98)</td>
+      <td class="num"><strong>3.4% (4)</strong></td>
+      <td class="num">2.6% (3)</td>
+      <td class="num">9.5% (11)</td>
+      <td><span class="badge b-ns">1.000 (ns)</span></td>
+      <td>高替換接受型</td>
+    </tr><tr class="">
+      <td><strong>Q9 人際關係</strong></td>
+      <td class="num">10.3% (12人)<br><span class="sub-rank">排第 7</span></td>
+      <td class="num"><strong>12.1% (14人)</strong><br><span class="sub-rank">排第 8</span></td>
+      <td class="num"><strong>+1.8 pp</strong><br><span class="sub-rank">排第 5</span></td>
+      <td class="num">83.6% (97)</td>
+      <td class="num"><strong>6.0% (7)</strong></td>
+      <td class="num">4.3% (5)</td>
+      <td class="num">6.0% (7)</td>
+      <td><span class="badge b-ns">1.000 (ns)</span></td>
+      <td>高替換接受型</td>
+    </tr></tbody></table></div>
+      <div class="source-box" style="margin-top:8px;"><strong>📌 資料來源與公式：</strong>出自問卷一 Q3-A～Q10-B（N = 116）。公式：各欄百分比 = 該類人數 ÷ 116 × 100%；差異值 = 替換否定率 − 移除否定率；排名 1 代表該欄數值最高。</div>
+    </div>
+    </section>
+
+    <!-- SECTION 6: CONSENSUS & DIVERGENCE (Item 17) -->
+    <section class="sec" id="sec-cons">
+      <div class="sec-tag">Chapter 06 · 群體共識與分裂地圖</div>
+      <h2>六、身分認同的群體共識與分歧（全 22 情境總檢視）</h2>
+      <p>為了找出哪些情境「大家意見幾乎一面倒」、哪些情境「把所有人劈成兩半」，我們計算全 22 題的<strong>共識指數 = |認同率 − 50%| × 2</strong>（0% = 50/50 徹底分裂；100% = 全體無異議）：</p>
+      <ul>
+        <li><strong>最激烈分裂的「五大戰場」（共識指數 &lt; 30%）：</strong>① <strong>Q3-B 記憶替換（認同 49.1% vs 否定 50.9%，共識指數僅 1.8%！）</strong>、② <strong>Q2-A 僅留肉體（52.6% vs 47.4%，共識 5.2%）</strong>、③ <strong>Q6-B 意識主體替換（55.2% vs 44.8%，共識 10.4%）</strong>、④ <strong>Q11-B 僅留身體（58.6% vs 41.4%，共識 17.2%）</strong>、⑤ <strong>Q1-A 平行宇宙平分年金（62.9% vs 37.1%，共識 25.8%）</strong>。</li>
+        <li><strong>高度一致的「共識區」（共識指數 ≥ 60%）：</strong>包括 <strong>Q6-A 意識中斷重啟（91.4% 認同，共識 82.8%）</strong>、<strong>Q8-A 情感消失與 Q9-A 人際斷裂（皆 89.7% 認同，共識 79.4%）</strong>，以及反向高度共識的 <strong>Q1-B 拒絕放棄回憶去合併領十億（82.8% 否定，共識 65.6%）</strong>。</li>
+      </ul>
+
+      
+    <div class="fig-card">
+      <div class="fig-bar">
+        <span class="fig-title">圖 5　問卷一全 22 個情境「身分認同共識程度圖」</span>
+        <div class="fig-btns">
+          <button class="mini-btn" onclick="openZoom(this.closest('.fig-card').querySelector('img').src)">🔍 放大</button>
+          <button class="mini-btn" onclick="downloadCardImg(this, '圖05_問卷一_身分認同共識程度圖.png')">⬇ 下載原圖 PNG</button>
+        </div>
+      </div>
+      <div class="fig-img-wrap"><img src="assets/fig05.png" alt="圖 5　問卷一全 22 個情境「身分認同共識程度圖」" onclick="openZoom(this.src)"></div>
+      <div class="source-box"><strong>📌 資料來源與計算方式：</strong>出自問卷一 Q1-A～Q11-B 共 22 題（N = 116）。公式：共識指數 (%) = |認同率 − 50%| × 2；共識 &lt;30% 歸為高度分歧，30–59% 為中度共識，≥60% 為高度共識。</div>
+    </div>
+
+      
+    <div class="tbl-card">
+      <div class="fig-bar">
+        <span class="fig-title">表 3　全 22 情境認同率、否定率、共識指數與世代分歧對照表（由最分歧排至最有共識）</span>
+        <button class="mini-btn copy-btn" onclick="copyTable('tbl_cons', this)">📋 一鍵複製表格（可直貼 Word / Excel）</button>
+      </div>
+      <div class="table-scroll"><table id="tbl_cons">
+  <thead><tr>
+    <th>題號</th><th>維度</th><th>情境摘要</th><th class="num">認同率 (是)</th><th class="num">否定率 (否)</th>
+    <th class="num">共識指數</th><th class="num">青少年 vs 成人認同率</th><th>共識分級</th>
+  </tr></thead><tbody><tr>
+      <td><strong>Q3B</strong></td><td>Q3 人生記憶</td><td>人生記憶完全替換為他人記憶</td>
+      <td class="num">49.1% (57人)</td>
+      <td class="num">50.9% (59人)</td>
+      <td class="num"><strong>1.8%</strong></td>
+      <td class="num">42.3% vs 64.9% (差22.6pp)</td>
+      <td><span class="badge b-red">高度分歧</span></td>
+    </tr><tr>
+      <td><strong>Q2A</strong></td><td>Q2 肉體與心理</td><td>只保留原始肉體，心理全部消失</td>
+      <td class="num">52.6% (61人)</td>
+      <td class="num">47.4% (55人)</td>
+      <td class="num"><strong>5.2%</strong></td>
+      <td class="num">47.4% vs 62.2% (差14.8pp)</td>
+      <td><span class="badge b-red">高度分歧</span></td>
+    </tr><tr>
+      <td><strong>Q6B</strong></td><td>Q6 主觀意識</td><td>原有意識終止，由全新意識主體接手</td>
+      <td class="num">55.2% (64人)</td>
+      <td class="num">44.8% (52人)</td>
+      <td class="num"><strong>10.4%</strong></td>
+      <td class="num">51.3% vs 64.9% (差13.6pp)</td>
+      <td><span class="badge b-red">高度分歧</span></td>
+    </tr><tr>
+      <td><strong>Q11B</strong></td><td>Q11 綜合測試</td><td>只保留原始身體，所有心理特徵消失</td>
+      <td class="num">58.6% (68人)</td>
+      <td class="num">41.4% (48人)</td>
+      <td class="num"><strong>17.2%</strong></td>
+      <td class="num">52.6% vs 73.0% (差20.4pp)</td>
+      <td><span class="badge b-red">高度分歧</span></td>
+    </tr><tr>
+      <td><strong>Q1A</strong></td><td>Q1 平行宇宙</td><td>跨維度 1,000 萬年金：平分 500 萬給平行自己</td>
+      <td class="num">62.9% (73人)</td>
+      <td class="num">37.1% (43人)</td>
+      <td class="num"><strong>25.8%</strong></td>
+      <td class="num">60.3% vs 70.3% (差10.0pp)</td>
+      <td><span class="badge b-red">高度分歧</span></td>
+    </tr><tr>
+      <td><strong>Q2B</strong></td><td>Q2 肉體與心理</td><td>肉體完全消失，完整心理移轉至機械人</td>
+      <td class="num">67.2% (78人)</td>
+      <td class="num">32.8% (38人)</td>
+      <td class="num"><strong>34.4%</strong></td>
+      <td class="num">62.8% vs 75.7% (差12.9pp)</td>
+      <td><span class="badge b-amber">中度共識</span></td>
+    </tr><tr>
+      <td><strong>Q10B</strong></td><td>Q10 社會身份</td><td>制度性社會身份完全替換為另一人</td>
+      <td class="num">75.0% (87人)</td>
+      <td class="num">25.0% (29人)</td>
+      <td class="num"><strong>50.0%</strong></td>
+      <td class="num">78.2% vs 67.6% (差10.6pp)</td>
+      <td><span class="badge b-amber">中度共識</span></td>
+    </tr><tr>
+      <td><strong>Q11A</strong></td><td>Q11 綜合測試</td><td>只保留記憶，其餘心理特徵全部替換</td>
+      <td class="num">75.9% (88人)</td>
+      <td class="num">24.1% (28人)</td>
+      <td class="num"><strong>51.8%</strong></td>
+      <td class="num">71.8% vs 83.8% (差12.0pp)</td>
+      <td><span class="badge b-amber">中度共識</span></td>
+    </tr><tr>
+      <td><strong>Q10A</strong></td><td>Q10 社會身份</td><td>姓名、國籍、職業等制度紀錄完全消失</td>
+      <td class="num">77.6% (90人)</td>
+      <td class="num">22.4% (26人)</td>
+      <td class="num"><strong>55.2%</strong></td>
+      <td class="num">82.1% vs 67.6% (差14.5pp)</td>
+      <td><span class="badge b-amber">中度共識</span></td>
+    </tr><tr>
+      <td><strong>Q3A</strong></td><td>Q3 人生記憶</td><td>人生記憶完全消失</td>
+      <td class="num">80.2% (93人)</td>
+      <td class="num">19.8% (23人)</td>
+      <td class="num"><strong>60.4%</strong></td>
+      <td class="num">76.9% vs 86.5% (差9.6pp)</td>
+      <td><span class="badge b-teal">高度共識</span></td>
+    </tr><tr>
+      <td><strong>Q7A</strong></td><td>Q7 核心價值觀</td><td>核心信念與人生價值排序完全消失</td>
+      <td class="num">81.9% (95人)</td>
+      <td class="num">18.1% (21人)</td>
+      <td class="num"><strong>63.8%</strong></td>
+      <td class="num">79.5% vs 86.5% (差7.0pp)</td>
+      <td><span class="badge b-teal">高度共識</span></td>
+    </tr><tr>
+      <td><strong>Q1B</strong></td><td>Q1 平行宇宙</td><td>分歧時空十億頭獎：放棄現有回憶合併意識</td>
+      <td class="num">17.2% (20人)</td>
+      <td class="num">82.8% (96人)</td>
+      <td class="num"><strong>65.6%</strong></td>
+      <td class="num">15.4% vs 21.6% (差6.2pp)</td>
+      <td><span class="badge b-teal">高度共識</span></td>
+    </tr><tr>
+      <td><strong>Q4A</strong></td><td>Q4 認知能力</td><td>理解與推理等認知能力完全喪失</td>
+      <td class="num">83.6% (97人)</td>
+      <td class="num">16.4% (19人)</td>
+      <td class="num"><strong>67.2%</strong></td>
+      <td class="num">82.1% vs 86.5% (差4.4pp)</td>
+      <td><span class="badge b-teal">高度共識</span></td>
+    </tr><tr>
+      <td><strong>Q4B</strong></td><td>Q4 認知能力</td><td>整套思考模式完全替換</td>
+      <td class="num">83.6% (97人)</td>
+      <td class="num">16.4% (19人)</td>
+      <td class="num"><strong>67.2%</strong></td>
+      <td class="num">80.8% vs 89.2% (差8.4pp)</td>
+      <td><span class="badge b-teal">高度共識</span></td>
+    </tr><tr>
+      <td><strong>Q7B</strong></td><td>Q7 核心價值觀</td><td>核心價值體系完全替換</td>
+      <td class="num">84.5% (98人)</td>
+      <td class="num">15.5% (18人)</td>
+      <td class="num"><strong>69.0%</strong></td>
+      <td class="num">83.3% vs 89.2% (差5.9pp)</td>
+      <td><span class="badge b-teal">高度共識</span></td>
+    </tr><tr>
+      <td><strong>Q8B</strong></td><td>Q8 情感與依戀</td><td>原有情感依戀對象全部替換</td>
+      <td class="num">85.3% (99人)</td>
+      <td class="num">14.7% (17人)</td>
+      <td class="num"><strong>70.6%</strong></td>
+      <td class="num">84.6% vs 89.2% (差4.6pp)</td>
+      <td><span class="badge b-teal">高度共識</span></td>
+    </tr><tr>
+      <td><strong>Q5B</strong></td><td>Q5 性格特徵</td><td>原有性格完全替換為相反性格</td>
+      <td class="num">87.1% (101人)</td>
+      <td class="num">12.9% (15人)</td>
+      <td class="num"><strong>74.2%</strong></td>
+      <td class="num">84.6% vs 94.6% (差10.0pp)</td>
+      <td><span class="badge b-teal">高度共識</span></td>
+    </tr><tr>
+      <td><strong>Q5A</strong></td><td>Q5 性格特徵</td><td>原有穩定性格傾向完全消失</td>
+      <td class="num">87.9% (102人)</td>
+      <td class="num">12.1% (14人)</td>
+      <td class="num"><strong>75.8%</strong></td>
+      <td class="num">84.6% vs 94.6% (差10.0pp)</td>
+      <td><span class="badge b-teal">高度共識</span></td>
+    </tr><tr>
+      <td><strong>Q9B</strong></td><td>Q9 人際關係</td><td>所有既有人際關係網完全替換</td>
+      <td class="num">87.9% (102人)</td>
+      <td class="num">12.1% (14人)</td>
+      <td class="num"><strong>75.8%</strong></td>
+      <td class="num">87.2% vs 89.2% (差2.0pp)</td>
+      <td><span class="badge b-teal">高度共識</span></td>
+    </tr><tr>
+      <td><strong>Q8A</strong></td><td>Q8 情感與依戀</td><td>喜怒哀樂等情感體驗能力完全消失</td>
+      <td class="num">89.7% (104人)</td>
+      <td class="num">10.3% (12人)</td>
+      <td class="num"><strong>79.4%</strong></td>
+      <td class="num">88.5% vs 94.6% (差6.1pp)</td>
+      <td><span class="badge b-teal">高度共識</span></td>
+    </tr><tr>
+      <td><strong>Q9A</strong></td><td>Q9 人際關係</td><td>所有既有人際關係完全斷裂</td>
+      <td class="num">89.7% (104人)</td>
+      <td class="num">10.3% (12人)</td>
+      <td class="num"><strong>79.4%</strong></td>
+      <td class="num">89.7% vs 89.2% (差0.5pp)</td>
+      <td><span class="badge b-teal">高度共識</span></td>
+    </tr><tr>
+      <td><strong>Q6A</strong></td><td>Q6 主觀意識</td><td>主觀意識完全中斷 30 天後重新啟動</td>
+      <td class="num">91.4% (106人)</td>
+      <td class="num">8.6% (10人)</td>
+      <td class="num"><strong>82.8%</strong></td>
+      <td class="num">88.5% vs 97.3% (差8.8pp)</td>
+      <td><span class="badge b-teal">高度共識</span></td>
+    </tr></tbody></table></div>
+      <div class="source-box" style="margin-top:8px;"><strong>📌 資料來源與公式：</strong>出自問卷一全 22 題（全體 N = 116；年齡分組青少年 n = 78、成年人 n = 37，1 筆缺基本資料未列入分組）。</div>
+    </div>
+    </section>
+
+    <!-- SECTION 7: GROUP COMPARISONS (Item 10) -->
+    <section class="sec" id="sec-grp">
+      <div class="sec-tag">Chapter 07 · 四大群體深度交叉比較</div>
+      <h2>七、不同年齡、生活角色、性別與三種哲學分群的身分判斷差異</h2>
+      <p>我們進一步檢驗「不同背景與不同身分觀的人，到底在哪些情境產生分歧？」結果顯示<strong>年齡與生活角色有顯著差異、性別完全無差異，而三種哲學分群則呈現極清晰的內在邏輯分野</strong>：</p>
+      <ul>
+        <li><strong>青少年（≤18 歲, n=78）vs 成年人（≥19 歲, n=37）：</strong>青少年總寬容度顯著較低（<strong>12.14 vs 13.54 分, MWU p = .017*</strong>）。最大分歧在 <strong>Q3-B 記憶替換（青少年否定率 57.7% vs 成人 35.1%, Fisher p = .029*）</strong>與 <strong>Q11-B 僅留身體（青少年否定率 47.4% vs 成人 27.0%, p = .044*）</strong>——青少年更在意「內在心理與記憶的真實性」，成年人則較傾向從法律與肉體實務認定財產權。</li>
+        <li><strong>在學學生（n=84）vs 社會人士（n=31）：</strong>與年齡趨勢一致且更顯著（總寬容度 <strong>12.21 vs 13.61 分, MWU p = .008**</strong>），尤以 <strong>Q11-B 僅留身體（學生否定率 48.8% vs 社會人士僅 19.4%, p = .005**）</strong>與 <strong>Q3-B 記憶替換（57.1% vs 32.3%, p = .021*）</strong>差異最明顯。</li>
+        <li><strong>女性（n=78）vs 男性（n=34）：</strong>總寬容度（12.45 vs 12.85 分, p = .277）與全部 22 題皆<strong>無任何統計顯著差異</strong>，說明個體認同判斷與性別無關。</li>
+        <li><strong>三種哲學分群（K-Means 分群，N=116）：</strong>① <strong>高度寬容派（56人, 48.3%）</strong>對所有維度替換否定率皆 ≤ 18%；② <strong>記憶意識核心派（39人, 33.6%）</strong>對大多數維度很寬容，但對<strong>記憶替換（87.2% 否定）</strong>與<strong>意識替換（76.9% 否定）</strong>極度堅持；③ <strong>嚴格本質派（21人, 18.1%）</strong>則在記憶（85.7%）、意識（71.4%）、認知（57.1%）、情感（57.1%）等多維度皆嚴格把關。</li>
+      </ul>
+
+      
+    <div class="fig-card">
+      <div class="fig-bar">
+        <span class="fig-title">圖 6　問卷一：四大群體在八大維度之「替換否定率 (%)」對比圖</span>
+        <div class="fig-btns">
+          <button class="mini-btn" onclick="openZoom(this.closest('.fig-card').querySelector('img').src)">🔍 放大</button>
+          <button class="mini-btn" onclick="downloadCardImg(this, '圖06_問卷一_八大維度群體比較圖.png')">⬇ 下載原圖 PNG</button>
+        </div>
+      </div>
+      <div class="fig-img-wrap"><img src="assets/fig06.png" alt="圖 6　問卷一：四大群體在八大維度之「替換否定率 (%)」對比圖" onclick="openZoom(this.src)"></div>
+      <div class="source-box"><strong>📌 資料來源與計算方式：</strong>出自問卷一基本資料（年齡層、主要身分、性別）、K-Means 三分群結果（依據 Q2–Q11 共 20 題二元作答分群），以及 Q3-B～Q10-B 替換題否定率。公式：各群組內選「否」人數 ÷ 該群組人數 × 100%。</div>
+    </div>
+
+      
+    <div class="fig-card">
+      <div class="fig-bar">
+        <span class="fig-title">圖 7　各群體與三種哲學分群之「替換否定率 (%)」完整熱圖</span>
+        <div class="fig-btns">
+          <button class="mini-btn" onclick="openZoom(this.closest('.fig-card').querySelector('img').src)">🔍 放大</button>
+          <button class="mini-btn" onclick="downloadCardImg(this, '圖07_問卷一_各群體替換否定率熱圖.png')">⬇ 下載原圖 PNG</button>
+        </div>
+      </div>
+      <div class="fig-img-wrap"><img src="assets/fig07.png" alt="圖 7　各群體與三種哲學分群之「替換否定率 (%)」完整熱圖" onclick="openZoom(this.src)"></div>
+      <div class="source-box"><strong>📌 資料來源與計算方式：</strong>出自問卷一 9 個群體切片 × Q3-B～Q10-B（8 題替換情境），每格直接標註精確百分比（%），顏色越深紅代表否定原個體比例越高。</div>
+    </div>
+
+      
+    <div class="tbl-card">
+      <div class="fig-bar">
+        <span class="fig-title">表 4　四大群體差異顯著性檢定彙整表</span>
+        <button class="mini-btn copy-btn" onclick="copyTable('tbl_grp_sig', this)">📋 一鍵複製表格（可直貼 Word / Excel）</button>
+      </div>
+      <div class="table-scroll"><table id="tbl_grp_sig">
+  <thead><tr>
+    <th>比較群組</th><th class="num">樣本分布 n (%)</th><th class="num">20題總寬容度均分</th><th class="num">整體差異檢定</th><th>單題達顯著差異（Fisher / 卡方 p &lt; .05）</th>
+  </tr></thead><tbody><tr class="hl-teal">
+      <td><strong>青少年 vs 成年人</strong></td>
+      <td class="num">青少年(≤18歲)：78人 (67.8%)<br>成年人(≥19歲)：37人 (32.2%)</td>
+      <td class="num">12.14 vs 13.54 分</td>
+      <td class="num"><span class="badge b-teal">MWU p = 0.017 (*)</span></td>
+      <td>Q3B (42.3% vs 64.9%, p=0.029)、Q11B (52.6% vs 73.0%, p=0.044)</td>
+    </tr><tr class="hl-teal">
+      <td><strong>在學學生 vs 社會人士</strong></td>
+      <td class="num">在學學生：84人 (73.0%)<br>社會人士：31人 (27.0%)</td>
+      <td class="num">12.21 vs 13.61 分</td>
+      <td class="num"><span class="badge b-teal">MWU p = 0.008 (**)</span></td>
+      <td>Q3B (42.9% vs 67.7%, p=0.021)、Q11B (51.2% vs 80.6%, p=0.005)</td>
+    </tr><tr class="">
+      <td><strong>女性 vs 男性</strong></td>
+      <td class="num">女性：78人 (67.8%)<br>男性：34人 (29.6%)</td>
+      <td class="num">12.45 vs 12.85 分</td>
+      <td class="num"><span class="badge b-ns">MWU p = 0.277 (ns)</span></td>
+      <td>所有 22 題皆無顯著差異（p > .05）</td>
+    </tr><tr class="hl-red">
+  <td><strong>三種哲學分群比較</strong><br>(K-Means 分群)</td>
+  <td class="num">高度寬容派：56人 (48.3%)<br>記憶意識核心派：39人 (33.6%)<br>嚴格本質派：21人 (18.1%)</td>
+  <td class="num">14.93 vs 12.41 vs 6.57 分</td>
+  <td class="num"><span class="badge b-red">卡方 p &lt; 0.0001 (***)</span></td>
+  <td>關鍵分歧在 Q3-B 記憶替換否定率（12.5% vs 87.2% vs 85.7%）、Q6-B 意識替換否定率（12.5% vs 76.9% vs 71.4%）與 Q2-A 僅留肉體否定率（21.4% vs 74.4% vs 66.7%）</td>
+</tr></tbody></table></div>
+      <div class="source-box" style="margin-top:8px;"><strong>📌 資料來源與公式：</strong>總寬容度 = Q2-A～Q11-B 共 20 題選「是」之加總分數（0–20 分）；兩組比較採 Mann-Whitney U 檢定與 Fisher 精確檢定，三群比較採卡方檢定。</div>
+    </div>
+    </section>
+
+    <!-- SECTION 8: TENURE COMPARISON (Item 18) -->
+    <section class="sec" id="sec-tenure">
+      <div class="sec-tag">Chapter 08 · 問卷二生活穩定度分析（N = 104）</div>
+      <h2>八、不同環境居住年資（P1-6）對五大心理指標的影響</h2>
+      <p>在一個生活環境住得越久，心理狀態會越穩定嗎？我們把問卷二 104 位受試者依 <strong>P1-6「環境持續年資」</strong>分成 5 組（未滿 1 年 18.3%、1–3 年 10.6%、3–5 年 18.3%、5–10 年 15.4%、10 年以上 37.5%），檢驗五項指定心理指標：</p>
+      <ul>
+        <li><strong>三大指標隨居住年資「顯著遞增」（Spearman 趨勢檢定 p &lt; .05）：</strong>
+          <strong>社會歸屬感</strong>由未滿 1 年的 <strong>2.95 分</strong>一路升至 10 年以上的 <strong>3.64 分（ρ = +.237, p = .015*）</strong>；
+          <strong>人際信任</strong>由 <strong>2.95 分</strong>單調穩定上升至 <strong>3.46 分（ρ = +.207, p = .035*）</strong>；
+          <strong>整體心理健康</strong>由 <strong>3.05 分</strong>升至 5–10 年組 <strong>3.39 分</strong>與 10 年以上 <strong>3.36 分（ρ = +.223, p = .023*）</strong>！</li>
+        <li><strong>另外兩項指標：</strong><strong>價值自主</strong>在 5–10 年組最高（3.75 分），整體呈溫和正向趨勢但未達顯著（ρ = +.161, p = .102）；<strong>性格適應</strong>在各年資組間起伏不大（2.76–3.19 分，ρ = +.073, p = .463），說明性格適應力主要取決於環境是否多元自主，而非單純住得久。</li>
+      </ul>
+
+      
+    <div class="fig-card">
+      <div class="fig-bar">
+        <span class="fig-title">圖 8　不同環境居住年資（5 組）在五大心理指標之變化趨勢圖</span>
+        <div class="fig-btns">
+          <button class="mini-btn" onclick="openZoom(this.closest('.fig-card').querySelector('img').src)">🔍 放大</button>
+          <button class="mini-btn" onclick="downloadCardImg(this, '圖08_問卷二_居住年資五組比較趨勢圖.png')">⬇ 下載原圖 PNG</button>
+        </div>
+      </div>
+      <div class="fig-img-wrap"><img src="assets/fig08.png" alt="圖 8　不同環境居住年資（5 組）在五大心理指標之變化趨勢圖" onclick="openZoom(this.src)"></div>
+      <div class="source-box"><strong>📌 資料來源與計算方式：</strong>出自問卷二 P1-6（環境持續年資）與 Part 3 對應心理指標（N = 104）。公式：各年資組該指標分數之算術平均數；趨勢檢定採 Spearman 等級相關 ρ（因 5 組年資具順序性，比單純 ANOVA 更能偵測遞增趨勢）。</div>
+    </div>
+
+      
+    <div class="tbl-card">
+      <div class="fig-bar">
+        <span class="fig-title">表 5　不同環境居住年資（5 組）之心理指標平均數 ± 標準差與統計檢定表</span>
+        <button class="mini-btn copy-btn" onclick="copyTable('tbl_tenure', this)">📋 一鍵複製表格（可直貼 Word / Excel）</button>
+      </div>
+      <div class="table-scroll"><table id="tbl_tenure">
+  <thead><tr>
+    <th>心理指標（1–5分，來源題號）</th><th class="num">未滿 1 年<br>(19人, 18.3%)</th><th class="num">1–3 年<br>(11人, 10.6%)</th><th class="num">3–5 年<br>(19人, 18.3%)</th><th class="num">5–10 年<br>(16人, 15.4%)</th><th class="num">10 年以上<br>(39人, 37.5%)</th><th class="num">單因子 ANOVA</th><th class="num">年資遞增趨勢<br>(Spearman ρ)</th>
+  </tr></thead><tbody><tr class="hl-teal">
+      <td><strong>社會歸屬（P3-15, P3-16反）</strong></td><td class="num">2.95 ± 1.27</td><td class="num">2.95 ± 0.96</td><td class="num">3.55 ± 0.88</td><td class="num">3.53 ± 1.02</td><td class="num">3.64 ± 1.13</td>
+      <td class="num">F=1.93 (p=0.112)</td>
+      <td class="num"><span class="badge b-teal">ρ = +0.237 (p=0.015 *)</span></td>
+    </tr><tr class="">
+      <td><strong>性格適應（P3-5, P3-6反）</strong></td><td class="num">2.95 ± 1.07</td><td class="num">3.18 ± 0.75</td><td class="num">2.76 ± 1.08</td><td class="num">3.06 ± 0.93</td><td class="num">3.19 ± 0.96</td>
+      <td class="num">F=0.72 (p=0.583)</td>
+      <td class="num"><span class="badge b-ns">ρ = +0.073 (p=0.463 ns)</span></td>
+    </tr><tr class="">
+      <td><strong>價值自主（P3-10, P3-9反）</strong></td><td class="num">3.13 ± 0.90</td><td class="num">3.32 ± 1.03</td><td class="num">3.08 ± 0.87</td><td class="num">3.75 ± 0.89</td><td class="num">3.50 ± 0.79</td>
+      <td class="num">F=1.90 (p=0.117)</td>
+      <td class="num"><span class="badge b-ns">ρ = +0.161 (p=0.102 ns)</span></td>
+    </tr><tr class="hl-teal">
+      <td><strong>人際信任（P3-13, P3-14反）</strong></td><td class="num">2.95 ± 0.85</td><td class="num">3.09 ± 1.04</td><td class="num">3.13 ± 0.93</td><td class="num">3.34 ± 1.08</td><td class="num">3.46 ± 0.93</td>
+      <td class="num">F=1.15 (p=0.338)</td>
+      <td class="num"><span class="badge b-teal">ρ = +0.207 (p=0.035 *)</span></td>
+    </tr><tr class="hl-teal">
+      <td><strong>整體心理健康（Part 3 全16題）</strong></td><td class="num">3.05 ± 0.60</td><td class="num">3.18 ± 0.52</td><td class="num">3.15 ± 0.53</td><td class="num">3.39 ± 0.44</td><td class="num">3.36 ± 0.52</td>
+      <td class="num">F=1.66 (p=0.165)</td>
+      <td class="num"><span class="badge b-teal">ρ = +0.223 (p=0.023 *)</span></td>
+    </tr></tbody></table></div>
+      <div class="source-box" style="margin-top:8px;"><strong>📌 資料來源與公式：</strong>出自問卷二 P1-6 與 Part 3（N = 104）；各組百分比 = 該組人數 ÷ 104 × 100%。</div>
+    </div>
+    </section>
+
+    <!-- SECTION 9: SUPPORTIVE VS LOAD ENVIRONMENTS (Item 19) -->
+    <section class="sec" id="sec-env2">
+      <div class="sec-tag">Chapter 09 · 問卷二環境雙向機制（N = 104）</div>
+      <h2>九、支持與資源型環境 vs 負荷型環境：誰同時影響正負向心理？</h2>
+      <p>為了讓高中生更清楚看出「好環境」與「壓力環境」的作用機制，我們把問卷二五大生活環境重新整理成兩大類：</p>
+      <ul>
+        <li><strong>① 支持與資源型環境（4 構面）：</strong>親密情感支持、自然節律品質、多元自主氛圍、居住空間品質（4 構面平均合成「總資源環境指標」）。</li>
+        <li><strong>② 負荷型環境（1 構面）：</strong>數位碎片負荷（高螢幕時數、短影音傾向、通知頻繁干擾）。</li>
+      </ul>
+
+      
+    <div class="fig-card">
+      <div class="fig-bar">
+        <span class="fig-title">圖 9　支持與資源型環境 vs 負荷型環境對「正向心理特質」與「心理負荷」雙向關聯對比圖</span>
+        <div class="fig-btns">
+          <button class="mini-btn" onclick="openZoom(this.closest('.fig-card').querySelector('img').src)">🔍 放大</button>
+          <button class="mini-btn" onclick="downloadCardImg(this, '圖09_問卷二_支持資源型vs負荷型環境雙向效應圖.png')">⬇ 下載原圖 PNG</button>
+        </div>
+      </div>
+      <div class="fig-img-wrap"><img src="assets/fig09.png" alt="圖 9　支持與資源型環境 vs 負荷型環境對「正向心理特質」與「心理負荷」雙向關聯對比圖" onclick="openZoom(this.src)"></div>
+      <div class="source-box"><strong>📌 資料來源與計算方式：</strong>出自問卷二 Part 2（15 題）與 Part 3 正向特質（8 題平均）及心理負荷（8 題平均），N = 104。公式：兩連續變項之 Pearson 相關係數 r；支持與資源型總合 = (親密支持 + 自然節律 + 多元自主 + 居住空間) ÷ 4。</div>
+    </div>
+
+      
+    <div class="tbl-card">
+      <div class="fig-bar">
+        <span class="fig-title">表 6　支持與資源型環境 vs 負荷型環境與正／負向心理指標關聯總表</span>
+        <button class="mini-btn copy-btn" onclick="copyTable('tbl_dual', this)">📋 一鍵複製表格（可直貼 Word / Excel）</button>
+      </div>
+      <div class="table-scroll"><table id="tbl_dual">
+  <thead><tr>
+    <th>環境構面（問卷二題號）</th><th>環境分類</th>
+    <th class="num">與「正向心理特質」相關 r</th><th class="num">與「心理負荷」相關 r</th>
+    <th class="num">與「整體心理健康」相關 r</th><th>是否同時與正負皆有關？</th>
+  </tr></thead><tbody><tr class="hl-teal">
+      <td><strong>【總合】支持與資源型環境（4構面平均）</strong></td><td>支持與資源型</td>
+      <td class="num"><strong>+0.638</strong> (p=< 0.0001 ***)</td>
+      <td class="num"><strong>-0.276</strong> (p=0.005 **)</td>
+      <td class="num">+0.542 (p=< 0.0001)</td>
+      <td><span class="badge b-teal">是（雙向同時顯著）</span></td>
+    </tr><tr class="hl-teal">
+      <td><strong>親密情感支持（P2-13~15）</strong></td><td>支持與資源型</td>
+      <td class="num"><strong>+0.531</strong> (p=< 0.0001 ***)</td>
+      <td class="num"><strong>-0.229</strong> (p=0.020 *)</td>
+      <td class="num">+0.450 (p=< 0.0001)</td>
+      <td><span class="badge b-teal">是（雙向同時顯著）</span></td>
+    </tr><tr class="hl-teal">
+      <td><strong>自然節律品質（P2-1~3）</strong></td><td>支持與資源型</td>
+      <td class="num"><strong>+0.513</strong> (p=< 0.0001 ***)</td>
+      <td class="num"><strong>-0.208</strong> (p=0.034 *)</td>
+      <td class="num">+0.426 (p=< 0.0001)</td>
+      <td><span class="badge b-teal">是（雙向同時顯著）</span></td>
+    </tr><tr class="hl-teal">
+      <td><strong>多元自主氛圍（P2-10反,11,12）</strong></td><td>支持與資源型</td>
+      <td class="num"><strong>+0.384</strong> (p=< 0.0001 ***)</td>
+      <td class="num"><strong>-0.262</strong> (p=0.007 **)</td>
+      <td class="num">+0.387 (p=< 0.0001)</td>
+      <td><span class="badge b-teal">是（雙向同時顯著）</span></td>
+    </tr><tr class="">
+      <td><strong>居住空間品質（P2-4~6）</strong></td><td>支持與資源型</td>
+      <td class="num"><strong>+0.324</strong> (p=0.0008 ***)</td>
+      <td class="num"><strong>-0.078</strong> (p=0.430 ns)</td>
+      <td class="num">+0.236 (p=0.016)</td>
+      <td><span class="badge b-ns">否（單向顯著）</span></td>
+    </tr><tr class="hl-amber">
+      <td><strong>數位碎片負荷（P2-7~9）</strong></td><td>負荷型環境</td>
+      <td class="num"><strong>-0.178</strong> (p=0.071 ns)</td>
+      <td class="num"><strong>+0.236</strong> (p=0.016 *)</td>
+      <td class="num">-0.252 (p=0.010)</td>
+      <td><span class="badge b-ns">否（單向顯著）</span></td>
+    </tr></tbody></table></div>
+      <div class="source-box" style="margin-top:8px;"><strong>📌 資料來源與公式：</strong>出自問卷二 Part 2 與 Part 3（N = 104）。正相關代表同向變化，負相關代表反向變化（例如支持越高、心理負荷越低）。</div>
+    </div>
+
+      <div class="callout">
+        <div class="callout-title">✅ 明確回答關鍵問題：是否存在同一個環境「同時與正向和負向心理指標都有關」？</div>
+        <strong>答案是「有，而且高達三個環境具備這種雙重保護力！」</strong>
+        <ol style="margin-top:6px;">
+          <li><strong>三大雙效保護環境（同時提升正向、又降低負荷）：</strong><strong>親密情感支持</strong>（正向 r=+.531***｜負荷 r=-.229*）、<strong>自然節律品質</strong>（正向 r=+.513***｜負荷 r=-.208*）與<strong>多元自主氛圍</strong>（正向 r=+.384***｜負荷 r=-.262**），三者合起來讓「總支持資源環境」與正向特質相關高達 <strong>r = +.638***</strong>、與心理負荷相關 <strong>r = -.276**</strong>！</li>
+          <li><strong>單向作用環境：</strong><strong>居住空間品質</strong>只顯著提升正向特質（r = +.324***），對降低心理負荷不顯著（r = -.078, ns）；反之，<strong>負荷型環境（數位碎片負荷）</strong>則顯著增加心理負荷（r = +.236*）並精準打擊認知專注（r = -.343***），對整體 8 題正向特質總分未達顯著（r = -.178, p = .070）。</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- SECTION 10: CROSS-SURVEY & THREE NORMALITIES (Items 14 & 20) -->
+    <section class="sec" id="sec-norm">
+      <div class="sec-tag">Chapter 10 · 跨卷整合與社會哲學深度討論</div>
+      <h2>十、雙問卷整合：自我延續與「三種正常觀念」的深層對話</h2>
+      <p>把兩份問卷圍繞相同八大心理維度的發現放在同一張圖上（圖 10），並進一步連結到社會學與心理學中極具啟發性的<strong>「三種正常觀念」</strong>，整份研究便浮現出一個完整的脈絡：</p>
+
+      
+    <div class="fig-card">
+      <div class="fig-bar">
+        <span class="fig-title">圖 10　雙問卷八大心理維度跨界整合象限圖（明確對齊雙卷題號）</span>
+        <div class="fig-btns">
+          <button class="mini-btn" onclick="openZoom(this.closest('.fig-card').querySelector('img').src)">🔍 放大</button>
+          <button class="mini-btn" onclick="downloadCardImg(this, '圖10_雙問卷整合_身分核心度x環境可塑性象限圖.png')">⬇ 下載原圖 PNG</button>
+        </div>
+      </div>
+      <div class="fig-img-wrap"><img src="assets/fig10.png" alt="圖 10　雙問卷八大心理維度跨界整合象限圖（明確對齊雙卷題號）" onclick="openZoom(this.src)"></div>
+      <div class="source-box"><strong>📌 資料來源與計算方式：</strong>橫軸出自問卷一 Q3～Q10 各維度之最高否定率 (%)（N = 116）；縱軸出自問卷二以五大生活環境同時預測對應心理向度之多元迴歸解釋力 R² (%)（N = 104）。</div>
+    </div>
+
+      <h3>10.1 自我延續與社會對「正常自我」的預設（討論題 14）</h3>
+      <p>問卷一的結果透露出人們對「改變」其實出乎意料地寬容：就算失去記憶（80.2% 仍認同）、失去情感能力（89.7%）、性格翻轉（87.1%）或價值觀重塑（84.5%），多數人依然承認你是同一個人——這代表大眾承認<strong>「自我本來就會隨時間缺損、成長與改變」</strong>。然而，一旦變成<strong>「外來替換」記憶（50.9% 否定）或主觀意識（44.8% 否定）</strong>，警鈴便立刻大作。這反映出社會對「正常自我」的深層預設：我們允許一個人變弱、忘記或改變想法，但要求這一切必須發生在<strong>同一個連續的主觀意識與真實自傳脈絡裡（原創性與真實性）</strong>，而非由外部力量「覆寫取代」。</p>
+
+      <h3>10.2 用「三種正常觀念」串聯兩份問卷的核心證據（討論題 20）</h3>
+      <div class="grid-3">
+        <div class="norm-card" style="border-color: var(--navy);">
+          <h4>① 統計正常（多數人的實際狀態）</h4>
+          <p style="font-size:13.5px;"><strong>對應資料：</strong>問卷一各題多數決認同率／否定率；問卷二樣本生活現況。</p>
+          <p style="font-size:13.8px;"><strong>核心發現：</strong>在多數人的直覺中，「單一特質改變不影響身分（75%–91% 認同）」、「不願放棄回憶去換十億（82.8%）」是統計上的常態；但在問卷二也揭露了殘酷的「統計正常」——<strong>76.0% 睡眠不足 7 小時、戶外自然接觸僅 1.94 分</strong>，當不健康變成多數人的日常，「統計正常」不等於「心理健康」。</p>
+        </div>
+        <div class="norm-card" style="border-color: var(--teal);">
+          <h4>② 社會正常（群體期待的標準）</h4>
+          <p style="font-size:13.5px;"><strong>對應資料：</strong>問卷二的多元自主氛圍（含 P2-10 單一表現評價）、社會歸屬（P3-15/16）、價值自主（P3-9/10）。</p>
+          <p style="font-size:13.8px;"><strong>核心發現：</strong>當學校或社會只用單一成績／收入評價一個人（P2-10），會形成僵化的「社會正常」壓力，直接助長焦慮抗拒變化（r=+.272**）、功利競爭（r=+.266**）並拉低歸屬感（r=-.230*）；反之，<strong>多元自主環境（容錯、多元）</strong>能解放單一標準，顯著提升價值自主（r=+.347**）與社會歸屬（r=+.304**）。</p>
+        </div>
+        <div class="norm-card" style="border-color: var(--red);">
+          <h4>③ 個體正常（個人認定的自我界線）</h4>
+          <p style="font-size:13.5px;"><strong>對應資料：</strong>問卷一的個體身分認同判斷、三種哲學分群與世代差異。</p>
+          <p style="font-size:13.8px;"><strong>核心發現：</strong>每個人心裡對「怎樣才算真正的我」標準大不相同——<strong>48.3% 屬於高度寬容派</strong>、<strong>33.6% 以記憶與意識為底線</strong>、<strong>18.1% 採嚴格本質標準</strong>。尤以<strong>青少年（≤18 歲）</strong>比成年人更嚴格捍衛記憶與心理真實性（p = .017*），卻在現實中承受最重的心理健康落差（d = -0.86），顯示青春期正處於「探索個體正常」與「對抗單一社會正常」的關鍵張力之中。</p>
+        </div>
+      </div>
+
+      
+    <div class="tbl-card">
+      <div class="fig-bar">
+        <span class="fig-title">表 7　「三種正常觀念」與本研究雙問卷實證指標對照總表</span>
+        <button class="mini-btn copy-btn" onclick="copyTable('tbl_norm3', this)">📋 一鍵複製表格（可直貼 Word / Excel）</button>
+      </div>
+      <div class="table-scroll">
+      <table id="tbl_norm3">
+        <thead><tr>
+          <th>正常類型</th><th>定義（高中生白話版）</th><th>對應問卷指標</th><th>本研究實證數據摘要</th>
+        </tr></thead>
+        <tbody>
+          <tr><td><strong>統計正常</strong></td><td>多數人實際表現出的共同特徵或分布常態</td><td>問卷一全 22 題認同率／否定率；問卷二生活現況</td><td>多數維度改變仍有 75.0%–91.4% 認同；82.8% 拒絕為十億合併記憶；問卷二 76.0% 睡眠 ≤ 7 小時成為普遍常態。</td></tr>
+          <tr class="hl-teal"><td><strong>社會正常</strong></td><td>群體或制度認為「應該」具備的評價標準與歸屬規範</td><td>問卷二多元自主氛圍（P2-10反,11,12）、社會歸屬（P3-15,16）、價值自主（P3-9反,10）</td><td>單一評價標準（P2-10）顯著提高焦慮（r=+.272**）與降低歸屬（r=-.230*）；多元自主環境則同時提升正向特質（r=+.384***）與降低心理負荷（r=-.262**）。</td></tr>
+          <tr class="hl-red"><td><strong>個體正常</strong></td><td>個人內心對「我之所以是我」與「想成為什麼狀態」的判斷底線</td><td>問卷一個人身分認同判斷、三種哲學分群（N=116）、青少年 vs 成人差異</td><td>高度寬容派 48.3%、記憶意識核心派 33.6%、嚴格本質派 18.1%；青少年對記憶替換（57.7% vs 35.1% 否定）與純肉體（47.4% vs 27.0% 否定）界線比成人更嚴格。</td></tr>
+        </tbody>
+      </table></div>
+      <div class="source-box" style="margin-top:8px;"><strong>📌 資料來源與公式：</strong>整合問卷一（N = 116）與問卷二（N = 104）全篇核心統計結果。</div>
+    </div>
+    </section>
+
+    <footer style="text-align:center;font-size:12.5px;color:var(--muted);padding-top:14px;">
+      高中生易讀版統計分析報告｜所有表格支援一鍵複製貼入 Word / Excel，所有 10 張高解析度 PNG 圖表皆可於上方按鈕下載或至 <code>高中生報告_圖表素材/</code> 資料夾直接剪貼使用。
+    </footer>
+  </main>
+</div>
+
+<div id="zoomModal" onclick="this.classList.remove('open')"><img id="zoomImg" src="" alt="放大圖表"></div>
+
+<script>
+function openZoom(src) {
+  document.getElementById('zoomImg').src = src;
+  document.getElementById('zoomModal').classList.add('open');
+}
+function downloadCardImg(btn, fname) {
+  const src = btn.closest('.fig-card').querySelector('img').src;
+  const a = document.createElement('a');
+  a.href = src; a.download = fname;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') document.getElementById('zoomModal').classList.remove('open'); });
+
+function copyTable(tableId, btn) {
+  const tbl = document.getElementById(tableId);
+  if (!tbl) return;
+  const rows = Array.from(tbl.querySelectorAll('tr')).map(tr =>
+    Array.from(tr.querySelectorAll('th,td')).map(td => td.innerText.replace(/\s+/g, ' ').trim()).join('\t')
+  ).join('\n');
+  const htmlStr = tbl.outerHTML;
+  if (navigator.clipboard && window.ClipboardItem) {
+    const item = new ClipboardItem({
+      'text/plain': new Blob([rows], { type: 'text/plain' }),
+      'text/html': new Blob([htmlStr], { type: 'text/html' })
+    });
+    navigator.clipboard.write([item]).then(() => flashCopied(btn)).catch(() => fallbackCopy(rows, btn));
+  } else {
+    fallbackCopy(rows, btn);
+  }
+}
+function fallbackCopy(text, btn) {
+  const ta = document.createElement('textarea');
+  ta.value = text; document.body.appendChild(ta); ta.select();
+  document.execCommand('copy'); document.body.removeChild(ta);
+  flashCopied(btn);
+}
+function flashCopied(btn) {
+  const orig = btn.textContent;
+  btn.classList.add('copied'); btn.textContent = '✓ 已複製！直接 Ctrl+V 貼到 Word / Excel';
+  setTimeout(() => { btn.classList.remove('copied'); btn.textContent = orig; }, 2200);
+}
+
+// Scroll spy
+const links = document.querySelectorAll('#tocNav a');
+const secs = Array.from(links).map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+window.addEventListener('scroll', () => {
+  const y = window.scrollY + 110;
+  let cur = secs[0];
+  for (const s of secs) if (s.offsetTop <= y) cur = s;
+  links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + cur.id));
+}, { passive: true });
+</script>
+</body>
+</html>
